@@ -178,8 +178,9 @@ export function createWorld(random) {
         const impact = Math.hypot(ship.vx, ship.vy);
         if (impact > 180 && state.time - (state.lastScrapeAt || -99) > 3) {
           state.lastScrapeAt = state.time;
-          ship.hull = Math.max(0, ship.hull - Math.min(22, (impact - 180) * 0.12));
-          addLog(state, `Hull scrape on ${planet.name}! Hull ${Math.round(ship.hull)}%. Slow down near worlds.`);
+          const damage = Math.min(22, (impact - 180) * 0.12);
+          ship.hull = Math.max(0, ship.hull - damage);
+          if (damage >= 1) addLog(state, `Hull scrape on ${planet.name}! Hull ${Math.round(ship.hull)}%. Slow down near worlds.`);
           // Bounce the ship away from the surface.
           const nx = (ship.x - planet.x) / d, ny = (ship.y - planet.y) / d;
           ship.x = planet.x + nx * (planet.radius + 12);

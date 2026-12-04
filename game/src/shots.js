@@ -5,6 +5,7 @@
 // same seed always gives the same frame. Nothing here is drawn specially for
 // the camera: the renderer paints the live state, exactly as in play.
 import { WORLD, STEP } from './config.js';
+import { addLog } from './world.js';
 import { SCREEN_PLAY, SCREEN_TITLE, SCREEN_WIN } from './render.js';
 
 const TAU = Math.PI * 2;
@@ -96,6 +97,11 @@ export function stageShot(name, world) {
     state.time = 412;
     state.outcome = 'win';
     state.outcomeReason = 'All 6 worlds surveyed, 44 ore delivered, home safe.';
+    // A lived-in log for the end screen, newest first.
+    addLog(state, 'MISSION COMPLETE — the Virellan Reach is charted. Welcome home, Captain.');
+    addLog(state, 'Thalos surveyed (6/6). Lava rivers under a sulphur sky.');
+    addLog(state, 'Discovery — Solar flare warning: thrust costs double for 30 s.');
+    addLog(state, 'Ore scooped +4 (total 44/40).');
     return { screen: SCREEN_WIN, best: 412 };
   }
   if (name === 'title') {

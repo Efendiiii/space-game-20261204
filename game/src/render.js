@@ -351,7 +351,7 @@ export function createRenderer(canvas) {
     for (const target of targets) {
       const s = toScreen(target.x, target.y);
       if (s.x > 30 && s.x < viewW - 30 && s.y > 30 && s.y < viewH - 30) continue;
-      const cx = clamp(s.x, 40, viewW - 40);
+      const cx = clamp(s.x, 60, viewW - 60);
       const cy = clamp(s.y, 60, viewH - 150);
       const ang = Math.atan2(s.y - cy, s.x - cx);
       ctx.save();
@@ -554,7 +554,6 @@ export function createRenderer(canvas) {
       panel('MISSION COMPLETE', [
         `All 6 worlds surveyed · ${state.ship.ore} ore delivered · ${formatTime(state.time)}`,
         `Fuel left: ${Math.round(state.ship.fuel)} · Hull: ${Math.round(state.ship.hull)}%`,
-        state.outcomeReason,
         best > 0 && state.time <= best ? '★ New best survey time! ★' : '',
         'Press ENTER to fly again.',
       ].filter(Boolean), '#ffd76a');
