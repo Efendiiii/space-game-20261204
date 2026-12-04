@@ -21,7 +21,7 @@ export const WORLD = {
   scanRangeExtra: 150,
   scanSeconds: 1.6,
   dockRange: 78,
-  dockSpeed: 70,
+  dockSpeed: 90,
   oreCollectRange: 46,
   gravityRadius: 2.6,
   gravityPull: 26,
