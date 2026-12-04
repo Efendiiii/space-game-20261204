@@ -352,7 +352,7 @@ export function createRenderer(canvas) {
       const s = toScreen(target.x, target.y);
       if (s.x > 30 && s.x < viewW - 30 && s.y > 30 && s.y < viewH - 30) continue;
       const cx = clamp(s.x, 40, viewW - 40);
-      const cy = clamp(s.y, 40, viewH - 40);
+      const cy = clamp(s.y, 60, viewH - 150);
       const ang = Math.atan2(s.y - cy, s.x - cx);
       ctx.save();
       ctx.translate(cx, cy);
@@ -461,7 +461,7 @@ export function createRenderer(canvas) {
     ctx.font = '12px system-ui, sans-serif';
     logLines.forEach((line, i) => {
       ctx.fillStyle = i === 0 ? '#ffffff' : '#b8ccd9';
-      ctx.fillText(line.slice(0, 64), pad + 10, ly + 34 + i * 16);
+      ctx.fillText(line.slice(0, 60), pad + 10, ly + 34 + i * 16);
     });
 
     // Bottom-right SCAN button (only meaningful while playing).
@@ -486,11 +486,11 @@ export function createRenderer(canvas) {
       ctx.textBaseline = 'alphabetic';
       scanRect = { x: bx, y: by, w: bw, h: bh };
     }
-    // Controls hint.
+    // Controls hint, top-centre where no panel or planet label sits.
     ctx.fillStyle = 'rgba(180, 200, 220, 0.85)';
     ctx.font = '11px system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('W thrust · A/D steer · S brake · E scan · click: fly there · P pause · M mute', viewW - pad - 170, viewH - pad - 52);
+    ctx.textAlign = 'center';
+    ctx.fillText('W thrust · A/D steer · S brake · E scan · click: fly there · P pause · M mute', viewW / 2, pad + 12);
   }
 
   function panel(title, lines, accent) {

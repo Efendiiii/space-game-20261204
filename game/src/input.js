@@ -18,7 +18,7 @@ export function createInput(canvas, world, toWorldPoint) {
   let scanHeld = false;
 
   function keyName(event) {
-    return event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    return event.key.toLowerCase();
   }
 
   window.addEventListener('keydown', (event) => {
@@ -109,17 +109,22 @@ export function createInput(canvas, world, toWorldPoint) {
       }
       if (hit) {
         state.targetId = hit.id;
+        // Stop at the scan ring, not at the planet's centre: flying into a
+        // world is how hulls get scraped.
         state.waypoint = { x: hit.x, y: hit.y };
+        state.waypointStop = hit.radius + 120;
         return { kind: 'planet', id: hit.id, name: hit.name };
       }
       const havenD = Math.hypot(worldPoint.x - 500, worldPoint.y - 1300);
       if (havenD < 90) {
         state.targetId = null;
         state.waypoint = { x: 500, y: 1300 };
+        state.waypointStop = 60;
         return { kind: 'haven', name: 'Haven Station' };
       }
       state.targetId = null;
       state.waypoint = { x: worldPoint.x, y: worldPoint.y };
+      state.waypointStop = 60;
       return { kind: 'waypoint', x: Math.round(worldPoint.x), y: Math.round(worldPoint.y) };
     },
     cancelWaypoint() {

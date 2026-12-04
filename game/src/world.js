@@ -111,8 +111,11 @@ export function createWorld(random) {
       turn = Math.abs(diff) > 0.06 ? Math.sign(diff) : 0;
       const d = dist(ship.x, ship.y, state.waypoint.x, state.waypoint.y);
       const speed = Math.hypot(ship.vx, ship.vy);
-      thrust = Math.abs(diff) < 0.9 && (d > 130 || speed < 40);
-      if (d < 60) {
+      const stopAt = state.waypointStop ?? 60;
+      thrust = Math.abs(diff) < 0.9 && (d > stopAt + 70 || speed < 40);
+      // Brake into the stop: arrive slow enough to scan or dock, not to scrape.
+      if (d < stopAt + 200 && speed > 90) controls.brake = true;
+      if (d < stopAt) {
         state.waypoint = null;
         if (state.targetId) addLog(state, `Arrived at ${planetById(state.targetId).name}. Press E or click SCAN.`);
       }
@@ -159,11 +162,13 @@ export function createWorld(random) {
         ship.vx += ((planet.x - ship.x) / d) * pull;
         ship.vy += ((planet.y - ship.y) / d) * pull;
       }
-      // A hard brush with a planet's surface costs hull.
+      // A hard brush with a planet's surface costs hull (with a short cooldown
+      // so one scrape is one lesson, not a log full of them).
       if (d < planet.radius + 10) {
         const impact = Math.hypot(ship.vx, ship.vy);
-        if (impact > 90) {
-          ship.hull = Math.max(0, ship.hull - Math.min(34, (impact - 90) * 0.12));
+        if (impact > 180 && state.time - (state.lastScrapeAt || -99) > 3) {
+          state.lastScrapeAt = state.time;
+          ship.hull = Math.max(0, ship.hull - Math.min(22, (impact - 180) * 0.12));
           addLog(state, `Hull scrape on ${planet.name}! Hull ${Math.round(ship.hull)}%. Slow down near worlds.`);
           // Bounce the ship away from the surface.
           const nx = (ship.x - planet.x) / d, ny = (ship.y - planet.y) / d;
