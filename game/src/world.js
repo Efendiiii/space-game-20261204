@@ -119,8 +119,15 @@ export function createWorld(random) {
       // drifting off into the dark.
       if (d < stopAt + 350 && speed > 80) controls.brake = true;
       if (d < stopAt && speed < 120) {
-        state.waypoint = null;
-        if (state.targetId) addLog(state, `Arrived at ${planetById(state.targetId).name}. Press E or click SCAN.`);
+        // A Haven waypoint stays until the ship is actually docked: clearing
+        // it on a fast fly-past would let the ship drift out of dock range
+        // with no brake left, and never come back.
+        if (state.waypointKind === 'haven' && !state.docked) {
+          // Keep steering home; the brake above keeps slowing the approach.
+        } else {
+          state.waypoint = null;
+          if (state.targetId) addLog(state, `Arrived at ${planetById(state.targetId).name}. Press E or click SCAN.`);
+        }
       }
     }
 
@@ -247,6 +254,7 @@ export function createWorld(random) {
     if (home < HAVEN.radius + WORLD.dockRange && slow) {
       if (!state.docked) {
         state.docked = true;
+        state.waypoint = null;
         events |= EVENT_DOCKED;
       }
       ship.fuel = Math.min(WORLD.maxFuel, ship.fuel + 40 * dt);

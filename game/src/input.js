@@ -113,6 +113,7 @@ export function createInput(canvas, world, toWorldPoint) {
         // world is how hulls get scraped.
         state.waypoint = { x: hit.x, y: hit.y };
         state.waypointStop = hit.radius + 120;
+        state.waypointKind = 'planet';
         return { kind: 'planet', id: hit.id, name: hit.name };
       }
       const havenD = Math.hypot(worldPoint.x - 500, worldPoint.y - 1300);
@@ -120,17 +121,20 @@ export function createInput(canvas, world, toWorldPoint) {
         state.targetId = null;
         state.waypoint = { x: 500, y: 1300 };
         state.waypointStop = 60;
+        state.waypointKind = 'haven';
         return { kind: 'haven', name: 'Haven Station' };
       }
       state.targetId = null;
       state.waypoint = { x: worldPoint.x, y: worldPoint.y };
       state.waypointStop = 60;
+      state.waypointKind = 'waypoint';
       return { kind: 'waypoint', x: Math.round(worldPoint.x), y: Math.round(worldPoint.y) };
     },
     cancelWaypoint() {
       if (world) {
         world.state.waypoint = null;
         world.state.targetId = null;
+        world.state.waypointKind = null;
       }
     },
   };
