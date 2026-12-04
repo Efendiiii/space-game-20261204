@@ -24,8 +24,8 @@ function autopilotTo(state, tx, ty, stopAt = 60) {
   const turn = Math.abs(diff) > 0.05 ? Math.sign(diff) : 0;
   const d = Math.hypot(tx - ship.x, ty - ship.y);
   const speed = Math.hypot(ship.vx, ship.vy);
-  const thrust = Math.abs(diff) < 0.8 && (d > stopAt + 70 || speed < 60);
-  const brake = d < stopAt + 160 && speed > 90;
+  const thrust = Math.abs(diff) < 0.8 && (d > stopAt + 120 || speed < 60);
+  const brake = d < stopAt + 350 && speed > 80;
   return { thrust, turn, brake, scan: false, manual: false };
 }
 

@@ -112,10 +112,13 @@ export function createWorld(random) {
       const d = dist(ship.x, ship.y, state.waypoint.x, state.waypoint.y);
       const speed = Math.hypot(ship.vx, ship.vy);
       const stopAt = state.waypointStop ?? 60;
-      thrust = Math.abs(diff) < 0.9 && (d > stopAt + 70 || speed < 40);
+      thrust = Math.abs(diff) < 0.9 && (d > stopAt + 120 || speed < 40);
       // Brake into the stop: arrive slow enough to scan or dock, not to scrape.
-      if (d < stopAt + 200 && speed > 90) controls.brake = true;
-      if (d < stopAt) {
+      // Only call the arrival when close AND slow: a fast fly-past keeps the
+      // waypoint, so the ship swings around and comes back instead of
+      // drifting off into the dark.
+      if (d < stopAt + 350 && speed > 80) controls.brake = true;
+      if (d < stopAt && speed < 120) {
         state.waypoint = null;
         if (state.targetId) addLog(state, `Arrived at ${planetById(state.targetId).name}. Press E or click SCAN.`);
       }
